@@ -1,0 +1,345 @@
+/* =====================================
+   AGRICONNECT AI - GLOBAL STYLES
+===================================== */
+
+:root {
+    --primary: #247a43;
+    --primary-dark: #185c32;
+    --secondary: #8dbb65;
+    --accent: #f2b84b;
+    --background: #f6f8f1;
+    --white: #ffffff;
+    --text: #26352b;
+    --muted: #718078;
+    --border: #e3e9df;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: var(--primary-dark) !important;
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    font-size: 23px;
+    letter-spacing: 0.3px;
+}
+
+.nav-link {
+    color: #ffffff !important;
+    margin-left: 15px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: var(--accent) !important;
+}
+
+/* BUTTONS */
+
+.btn-success {
+    background: var(--primary);
+    border-color: var(--primary);
+    border-radius: 8px;
+    padding: 10px 22px;
+}
+
+.btn-success:hover {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+.btn-light {
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 65px 0;
+}
+
+.section-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 15px;
+}
+
+.section-subtitle {
+    color: var(--muted);
+    margin-bottom: 35px;
+}
+
+/* HERO SECTION */
+
+.hero-section {
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(
+        120deg,
+        #e7f2df,
+        #f7f8ed
+    );
+    padding: 80px 0;
+}
+
+.hero-section h1 {
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    line-height: 1.2;
+}
+
+.hero-section p {
+    font-size: 18px;
+    color: var(--muted);
+    margin: 22px 0;
+}
+
+.hero-highlight {
+    color: var(--primary);
+}
+
+/* CARDS */
+
+.feature-card,
+.product-card,
+.dashboard-card,
+.info-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 25px;
+    height: 100%;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.feature-card:hover,
+.product-card:hover,
+.dashboard-card:hover,
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(30, 75, 40, 0.10);
+}
+
+.feature-icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.feature-card h4,
+.product-card h4 {
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+
+/* PRODUCT IMAGES */
+
+.product-image {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+/* FORMS */
+
+.form-container {
+    max-width: 520px;
+    margin: 50px auto;
+    background: var(--white);
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+}
+
+.form-container h2 {
+    color: var(--primary-dark);
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.form-label {
+    font-weight: 600;
+}
+
+.form-control,
+.form-select {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(36, 122, 67, 0.12);
+}
+
+/* DASHBOARD */
+
+.dashboard-header {
+    background: linear-gradient(
+        120deg,
+        var(--primary-dark),
+        var(--primary)
+    );
+    color: white;
+    padding: 40px 0;
+}
+
+.dashboard-card h3 {
+    color: var(--primary);
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.dashboard-card p {
+    color: var(--muted);
+}
+
+/* MARKETPLACE */
+
+.market-filter {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.price {
+    font-size: 22px;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* TABLES */
+
+.table-container {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 20px;
+    overflow-x: auto;
+}
+
+.table thead {
+    background: #e7f2df;
+    color: var(--primary-dark);
+}
+
+/* CHATBOT */
+
+.chat-container {
+    max-width: 750px;
+    margin: 40px auto;
+    background: var(--white);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+.chat-message {
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    max-width: 85%;
+}
+
+.bot-message {
+    background: #e7f2df;
+    margin-right: auto;
+}
+
+.user-message {
+    background: var(--primary);
+    color: white;
+    margin-left: auto;
+}
+
+/* WALLET */
+
+.wallet-balance {
+    background: linear-gradient(
+        120deg,
+        #185c32,
+        #329354
+    );
+    color: white;
+    border-radius: 16px;
+    padding: 35px;
+}
+
+.wallet-balance h2 {
+    font-size: 36px;
+    font-weight: 700;
+}
+
+/* BADGES */
+
+.badge-success {
+    background: #dff1df;
+    color: var(--primary-dark);
+}
+
+/* FOOTER */
+
+footer {
+    background: #173e29 !important;
+    color: #ffffff;
+}
+
+footer h5 {
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .hero-section {
+        text-align: center;
+        padding: 55px 15px;
+    }
+
+    .hero-section h1 {
+        font-size: 34px;
+    }
+
+    .section-title {
+        font-size: 27px;
+    }
+
+    .form-container {
+        margin: 25px 15px;
+        padding: 25px;
+    }
+
+    section {
+        padding: 45px 0;
+    }
+}
