@@ -225,6 +225,12 @@ def deposit_demo_funds():
                 current_balance = wallet["balance"]
 
             new_balance = current_balance + amount
+            if new_balance > MAX_WALLET_AMOUNT:
+                connection.rollback()
+                return error_response(
+                    message="Wallet balance would exceed the supported maximum",
+                    status_code=400,
+                )
 
             cursor.execute(
                 """
@@ -494,6 +500,12 @@ def refund_payment():
 
             amount = payment["amount"]
             new_balance = wallet["balance"] + amount
+            if new_balance > MAX_WALLET_AMOUNT:
+                connection.rollback()
+                return error_response(
+                    message="Refund would exceed the supported wallet balance",
+                    status_code=409,
+                )
 
             cursor.execute(
                 """

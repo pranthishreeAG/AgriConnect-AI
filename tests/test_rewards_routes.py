@@ -1,0 +1,56 @@
+import unittest
+from unittest.mock import MagicMock, patch
+
+from app import create_app
+
+
+class RewardsRouteTests(unittest.TestCase):
+    def setUp(self):
+        self.app = create_app()
+        self.app.testing = True
+        self.client = self.app.test_client()
+
+    def _login(self, user_id=17, role="farmer"):
+        with self.client.session_transaction() as user_session:
+            user_session["user_id"] = user_id
+            user_session["role"] = role
+
+    def test_balance_requires_login(self):
+        response = self.client.get("/api/rewards")
+        self.assertEqual(response.status_code, 401)
+
+    def test_balance_is_scoped_to_session_user(self):
+        self._login(user_id=17)
+        connection = MagicMock()
+        cursor = MagicMock()
+        connection.cursor.return_value.__enter__.return_value = cursor
+        cursor.fetchone.return_value = {"earned_points": 95, "redeemed_points": 20}
+
+        with patch("routes.rewards.get_db_connection", return_value=connection):
+            response = self.client.get("/api/rewards")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json["data"], {
+            "earned_points": 95,
+            "redeemed_points": 20,
+            "available_points": 75,
+        })
+        self.assertEqual(cursor.execute.call_args.args[1], (17,))
+
+    def test_history_is_scoped_to_session_user(self):
+        self._login(user_id=23)
+        connection = MagicMock()
+        cursor = MagicMock()
+        connection.cursor.return_value.__enter__.return_value = cursor
+        cursor.fetchall.return_value = []
+
+        with patch("routes.rewards.get_db_connection", return_value=connection):
+            response = self.client.get("/api/rewards/history")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json["data"]["history"], [])
+        self.assertEqual(cursor.execute.call_args.args[1], (23,))
+
+
+if __name__ == "__main__":
+    unittest.main()
