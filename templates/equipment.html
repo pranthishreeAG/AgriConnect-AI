@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Equipment Marketplace | AgriConnect AI{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-header">
+    <div>
+        <h1>🚜 Agricultural Equipment</h1>
+        <p>Explore useful farming equipment and available offers.</p>
+    </div>
+</section>
+
+<section class="dashboard-section">
+    <h2>Available Equipment</h2>
+    <p>Find equipment to support your agricultural activities.</p>
+
+    <div id="equipmentMessage" role="status"></div>
+
+    <div id="equipmentContainer" class="product-grid">
+        <div class="empty-state">
+            <h3>Loading equipment...</h3>
+        </div>
+    </div>
+</section>
+
+<!-- Equipment Order Modal -->
+<div class="modal fade" id="orderModal" tabindex="-1"
+     aria-labelledby="orderModalLabel" aria-hidden="true">
+
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="orderModalLabel">
+                    Place Equipment Order
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close">
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <h5 id="selectedEquipment"></h5>
+
+                <form id="equipmentOrderForm">
+
+                    <input type="hidden" id="equipmentId">
+
+                    <div class="form-group">
+                        <label for="orderQuantity">Quantity</label>
+
+                        <input
+                            type="number"
+                            id="orderQuantity"
+                            min="1"
+                            value="1"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="btn btn-success">
+                        Confirm Order
+                    </button>
+
+                </form>
+
+                <div id="orderMessage" role="status"></div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/equipment.js') }}"></script>
+{% endblock %}

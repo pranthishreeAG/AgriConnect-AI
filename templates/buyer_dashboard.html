@@ -1,0 +1,72 @@
+```html
+{% extends "base.html" %}
+
+{% block title %}Buyer Dashboard | AgriConnect AI{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-header">
+    <div>
+        <h1>Buyer Dashboard</h1>
+        <p>Discover fresh produce, connect with farmers and place competitive bids.</p>
+    </div>
+    <a href="/market" class="btn btn-success">Explore Marketplace</a>
+</section>
+
+<section class="dashboard-stats">
+    <div class="stat-card">
+        <h3>My Bids</h3>
+        <p>—</p>
+        <small>Active and previous bids</small>
+    </div>
+
+    <div class="stat-card">
+        <h3>Purchases</h3>
+        <p>—</p>
+        <small>Your transactions</small>
+    </div>
+
+    <div class="stat-card">
+        <h3>Wallet Balance</h3>
+        <p>—</p>
+        <small>Available demo balance</small>
+    </div>
+</section>
+
+<section class="dashboard-section">
+    <h2>Quick Actions</h2>
+
+    <div class="feature-grid">
+        <a href="/market" class="feature-card">
+            <h3>🛒 Browse Crops</h3>
+            <p>Explore agricultural products listed by farmers.</p>
+        </a>
+
+        <a href="/wallet" class="feature-card">
+            <h3>💳 My Wallet</h3>
+            <p>View your wallet and demo transaction history.</p>
+        </a>
+
+        <a href="/market" class="feature-card">
+            <h3>🏷️ My Bids</h3>
+            <p>Track your bids and their current status.</p>
+        </a>
+
+        <a href="/assistant" class="feature-card">
+            <h3>🤖 AI Assistant</h3>
+            <p>Get help with crops and market information.</p>
+        </a>
+    </div>
+</section>
+
+<section class="dashboard-section">
+    <h2>Recently Listed Crops</h2>
+    <p>Explore the marketplace to discover available agricultural products.</p>
+
+    <a href="/market" class="btn btn-outline-success">
+        View Marketplace
+    </a>
+</section>
+
+{% endblock %}
+```

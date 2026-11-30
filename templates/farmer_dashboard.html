@@ -1,0 +1,233 @@
+{% extends "base.html" %}
+
+{% block title %}Farmer Dashboard | AgriConnect AI{% endblock %}
+
+{% block content %}
+
+<!-- DASHBOARD HEADER -->
+<section class="dashboard-header">
+    <div class="container">
+        <h1>🌾 Farmer Dashboard</h1>
+        <p>Manage your crops, connect with buyers and explore market opportunities.</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+
+        <!-- OVERVIEW -->
+        <h3 class="section-title">Your Overview</h3>
+
+        <div class="row g-4 mb-5">
+
+            <div class="col-md-4">
+                <div class="dashboard-card">
+                    <div class="feature-icon">🌱</div>
+                    <h3>—</h3>
+                    <p>Total Products Listed</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="dashboard-card">
+                    <div class="feature-icon">🔨</div>
+                    <h3>—</h3>
+                    <p>Active Bids Received</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="dashboard-card">
+                    <div class="feature-icon">🤝</div>
+                    <h3>—</h3>
+                    <p>Completed Transactions</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- QUICK ACTIONS -->
+        <h3 class="section-title">Quick Actions</h3>
+
+        <div class="row g-4 mb-5">
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">📦</div>
+                    <h4>Add Crop Listing</h4>
+                    <p class="text-muted">List your agricultural products for buyers.</p>
+                    <a href="#addProduct" class="btn btn-success">Add Product</a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">🛒</div>
+                    <h4>Explore Marketplace</h4>
+                    <p class="text-muted">Explore agricultural products and listings.</p>
+                    <a href="/market" class="btn btn-success">Explore Market</a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h4>AI Assistant</h4>
+                    <p class="text-muted">Get agricultural information and assistance.</p>
+                    <a href="/assistant" class="btn btn-success">Open Assistant</a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ADD PRODUCT FORM -->
+        <div id="addProduct" class="form-container" style="max-width:800px;">
+
+            <h3 class="text-success mb-2">🌾 Add Your Crop Listing</h3>
+
+            <p class="text-muted mb-4">
+                Enter your crop details to make your product available in the marketplace.
+            </p>
+
+            <div id="productMessage" class="alert d-none"></div>
+
+            <form id="productForm" enctype="multipart/form-data">
+
+                <div class="mb-3">
+                    <label class="form-label">Crop Name *</label>
+                    <input type="text" class="form-control"
+                           name="crop_name" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control"
+                              name="description" rows="3"></textarea>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Quantity *</label>
+                        <input type="number" step="0.01" min="0.01"
+                               class="form-control" name="quantity" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Unit *</label>
+                        <select class="form-select" name="unit" required>
+                            <option value="">Select unit</option>
+                            <option value="kg">Kilogram</option>
+                            <option value="quintal">Quintal</option>
+                            <option value="ton">Ton</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Quality Grade</label>
+                    <select class="form-select" name="quality_grade">
+                        <option value="">Select quality</option>
+                        <option value="Grade A">Grade A</option>
+                        <option value="Grade B">Grade B</option>
+                        <option value="Grade C">Grade C</option>
+                    </select>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Expected Price (₹) *</label>
+                        <input type="number" step="0.01" min="0.01"
+                               class="form-control"
+                               name="expected_price" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Minimum Price (₹) *</label>
+                        <input type="number" step="0.01" min="0.01"
+                               class="form-control"
+                               name="minimum_price" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Harvest Date</label>
+                    <input type="date" class="form-control" name="harvest_date">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Location</label>
+                    <input type="text" class="form-control"
+                           name="location"
+                           placeholder="Enter crop location">
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Crop Image</label>
+                    <input type="file" class="form-control"
+                           name="image" accept="image/*">
+                </div>
+
+                <button type="submit" class="btn btn-success w-100"
+                        id="productButton">
+                    Submit Crop Listing →
+                </button>
+
+            </form>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById("productForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const form = this;
+    const message = document.getElementById("productMessage");
+    const button = document.getElementById("productButton");
+
+    const formData = new FormData(form);
+
+    const expected = Number(formData.get("expected_price"));
+    const minimum = Number(formData.get("minimum_price"));
+
+    if (minimum > expected) {
+        message.textContent = "Minimum price cannot exceed expected price.";
+        message.className = "alert alert-danger";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Submitting...";
+    message.className = "alert d-none";
+
+    try {
+        const response = await fetch("/api/products", {
+            method: "POST",
+            credentials: "same-origin",
+            body: formData
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Unable to submit listing.");
+        }
+
+        message.textContent = result.message || "Crop listing submitted successfully!";
+        message.className = "alert alert-success";
+        form.reset();
+
+    } catch (error) {
+        message.textContent = error.message;
+        message.className = "alert alert-danger";
+    } finally {
+        button.disabled = false;
+        button.textContent = "Submit Crop Listing →";
+    }
+});
+</script>
+{% endblock %}
