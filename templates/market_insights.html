@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Market Insights | AgriConnect AI{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <div class="mb-4">
+        <h1>Market Insights</h1>
+        <p class="text-muted">Compare saved crop prices and review simple recorded-price trends.</p>
+        <div class="alert alert-warning" role="alert">
+            Demo prices are sample data, not live market quotes. Always confirm prices with your local market.
+        </div>
+    </div>
+
+    <form id="marketFilter" class="row g-3 mb-4">
+        <div class="col-sm-5">
+            <label for="cropName" class="form-label">Crop</label>
+            <input id="cropName" class="form-control" value="Tomato" maxlength="100" required>
+        </div>
+        <div class="col-sm-5">
+            <label for="stateName" class="form-label">State</label>
+            <input id="stateName" class="form-control" value="Karnataka" maxlength="100">
+        </div>
+        <div class="col-sm-2 d-flex align-items-end">
+            <button class="btn btn-success w-100" type="submit">Find prices</button>
+        </div>
+    </form>
+
+    <p id="marketStatus" role="status" aria-live="polite"></p>
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead><tr><th>Market</th><th>District</th><th>Recorded</th><th>Modal price</th><th>Source</th></tr></thead>
+            <tbody id="marketRows"><tr><td colspan="5">Search to load saved prices.</td></tr></tbody>
+        </table>
+    </div>
+    <section class="mt-4">
+        <h2 class="h4">Price trend</h2>
+        <p id="trendSummary" class="text-muted">Choose a crop, then select a market in the price list.</p>
+    </section>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("marketFilter");
+    const rows = document.getElementById("marketRows");
+    const status = document.getElementById("marketStatus");
+    const trend = document.getElementById("trendSummary");
+    const addCell = (tr, value) => {
+        const td = document.createElement("td");
+        td.textContent = value == null ? "—" : String(value);
+        tr.appendChild(td);
+        return td;
+    };
+
+    async function loadTrend(crop, market) {
+        const query = new URLSearchParams({crop_name: crop, market_name: market});
+        const response = await fetch(`/api/market/trends?${query}`);
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.message || "Could not load trend.");
+        const data = result.data.trend;
+        trend.textContent = data.direction === "insufficient_data"
+            ? "Not enough saved records to estimate a trend."
+            : `Recorded-price trend: ${data.direction}; estimated next modal price ₹${data.estimated_next_modal_price} (${data.method}). This is only a simple estimate.`;
+    }
+
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const crop = document.getElementById("cropName").value.trim();
+        const state = document.getElementById("stateName").value.trim();
+        rows.replaceChildren();
+        status.textContent = "Loading saved prices…";
+        try {
+            const query = new URLSearchParams({crop_name: crop, limit: "100"});
+            if (state) query.set("state", state);
+            const response = await fetch(`/api/market/prices?${query}`);
+            const result = await response.json();
+            if (!response.ok || !result.success) throw new Error(result.message || "Could not load prices.");
+            const latest = new Map();
+            for (const item of result.data) if (!latest.has(item.market_name)) latest.set(item.market_name, item);
+            if (!latest.size) {
+                const tr = document.createElement("tr");
+                const td = addCell(tr, "No saved prices found. Load the demo sample data described in seed.sql.");
+                td.colSpan = 5;
+                rows.appendChild(tr);
+            }
+            for (const item of latest.values()) {
+                const tr = document.createElement("tr");
+                addCell(tr, item.market_name);
+                addCell(tr, item.district);
+                addCell(tr, item.recorded_date);
+                addCell(tr, item.modal_price == null ? "—" : `₹${item.modal_price} / ${item.price_unit}`);
+                addCell(tr, item.source);
+                const marketCell = tr.firstElementChild;
+                marketCell.classList.add("text-success", "text-decoration-underline");
+                marketCell.tabIndex = 0;
+                marketCell.setAttribute("role", "button");
+                marketCell.setAttribute("aria-label", `Show trend for ${item.market_name}`);
+                const show = () => loadTrend(crop, item.market_name).catch(error => { trend.textContent = error.message; });
+                marketCell.addEventListener("click", show);
+                marketCell.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") show(); });
+                rows.appendChild(tr);
+            }
+            status.textContent = `${latest.size} market(s) shown. Prices are saved records, not live quotes.`;
+        } catch (error) {
+            status.textContent = error.message;
+        }
+    });
+    form.requestSubmit();
+});
+</script>
+{% endblock %}

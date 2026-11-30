@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}Login | AgriConnect AI{% endblock %}
+
+{% block content %}
+
+<section>
+    <div class="container">
+
+        <div class="form-container">
+
+            <div class="text-center mb-4">
+                <div style="font-size:55px;">🌱</div>
+                <h2>Welcome Back!</h2>
+                <p class="text-muted">
+                    Login to your AgriConnect AI account.
+                </p>
+            </div>
+
+            <!-- Login Error Message -->
+            <div id="loginMessage" class="alert d-none" role="alert"></div>
+
+            <form id="loginForm">
+
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email Address</label>
+                    <input
+                        type="email"
+                        class="form-control"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+
+                    <div class="input-group">
+                        <input
+                            type="password"
+                            class="form-control"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            required>
+
+                        <button
+                            class="btn btn-outline-secondary"
+                            type="button"
+                            id="togglePassword">
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <button
+                    type="submit"
+                    class="btn btn-success w-100 mt-3"
+                    id="loginButton">
+                    Login →
+                </button>
+
+            </form>
+
+            <div class="text-center mt-4">
+                <p class="text-muted">
+                    Don't have an account?
+                    <a href="/register" class="text-success fw-bold">
+                        Register here
+                    </a>
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Password visibility
+    document.getElementById("togglePassword").addEventListener("click", function () {
+        const password = document.getElementById("password");
+
+        if (password.type === "password") {
+            password.type = "text";
+            this.textContent = "Hide";
+        } else {
+            password.type = "password";
+            this.textContent = "Show";
+        }
+    });
+
+    // Login form
+    document.getElementById("loginForm").addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const message = document.getElementById("loginMessage");
+        const button = document.getElementById("loginButton");
+
+        message.className = "alert d-none";
+
+        button.disabled = true;
+        button.textContent = "Logging in...";
+
+        try {
+            const response = await fetch("/api/auth/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                credentials: "same-origin",
+                body: JSON.stringify({
+                    email: document.getElementById("email").value.trim(),
+                    password: document.getElementById("password").value
+                })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || "Login failed.");
+            }
+
+            message.textContent = result.message || "Login successful!";
+            message.className = "alert alert-success";
+
+            const role = result.data?.role;
+
+            if (role === "farmer") {
+                window.location.href = "/farmer-dashboard";
+            } else if (role === "buyer") {
+                window.location.href = "/buyer-dashboard";
+            } else {
+                window.location.href = "/";
+            }
+
+        } catch (error) {
+            message.textContent = error.message || "Unable to connect to the server.";
+            message.className = "alert alert-danger";
+        } finally {
+            button.disabled = false;
+            button.textContent = "Login →";
+        }
+    });
+</script>
+{% endblock %}

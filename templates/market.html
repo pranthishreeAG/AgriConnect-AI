@@ -1,0 +1,99 @@
+```html
+{% extends "base.html" %}
+
+{% block title %}Marketplace | AgriConnect AI{% endblock %}
+
+{% block content %}
+
+<!-- Marketplace Header -->
+<section class="dashboard-header">
+    <div>
+        <h1>🌾 Agricultural Marketplace</h1>
+        <p>Discover fresh crops directly from farmers across India.</p>
+    </div>
+</section>
+
+<!-- Search and Filters -->
+<section class="dashboard-section">
+
+    <div class="section-heading">
+        <h2>Find Your Crops</h2>
+        <p>Search and filter available agricultural products.</p>
+    </div>
+
+    <form id="marketFilterForm" class="market-filter">
+
+        <input
+            type="text"
+            id="cropName"
+            name="crop_name"
+            placeholder="Search crop (e.g. Rice, Tomato)"
+        >
+
+        <input
+            type="text"
+            id="district"
+            name="district"
+            placeholder="Enter district"
+        >
+
+        <input
+            type="text"
+            id="state"
+            name="state"
+            placeholder="Enter state"
+        >
+
+        <select id="qualityGrade" name="quality_grade">
+            <option value="">All Quality Grades</option>
+            <option value="A">Grade A</option>
+            <option value="B">Grade B</option>
+            <option value="C">Grade C</option>
+        </select>
+
+        <button type="submit" class="btn btn-success">
+            Search
+        </button>
+
+        <button
+            type="reset"
+            id="clearFilters"
+            class="btn btn-outline-success">
+            Clear
+        </button>
+
+    </form>
+
+</section>
+
+<!-- Available Products -->
+<section class="dashboard-section">
+
+    <div class="section-heading">
+        <h2>Available Crops</h2>
+        <p>Browse products listed by registered farmers.</p>
+    </div>
+
+    <div id="marketMessage" role="status"></div>
+
+    <div id="productContainer" class="product-grid">
+
+        <div class="empty-state">
+            <h3>🌱 Loading agricultural products...</h3>
+            <p>Please wait while we fetch available listings.</p>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+<!-- External Marketplace JavaScript -->
+{% block extra_js %}
+
+<script src="{{ url_for('static', filename='js/market.js') }}"></script>
+
+{% endblock %}
+```
