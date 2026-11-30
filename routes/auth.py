@@ -9,6 +9,7 @@ from routes.auth_validation import (
     validate_registration_payload,
 )
 from routes.decorators import login_required
+from services.reward_service import PROFILE_REGISTRATION_POINTS, award_points
 
 
 auth_bp = Blueprint("auth", __name__, url_prefix="/api/auth")
@@ -91,6 +92,10 @@ def register():
             )
             user_id = cursor.lastrowid
 
+        award_points(
+            connection, user_id, PROFILE_REGISTRATION_POINTS,
+            "Registration bonus", "registration", user_id
+        )
         connection.commit()
 
         return success_response(

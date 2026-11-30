@@ -12,6 +12,8 @@ from routes.products import products_bp
 from routes.bidding import bidding_bp
 from routes.transactions import transactions_bp
 from routes.equipment import equipment_bp
+from routes.assistant import assistant_bp
+from routes.market import market_bp
 
 
 def create_app():
@@ -34,6 +36,10 @@ def create_app():
     @app.route("/market")
     def market_page():
         return render_template("market.html")
+
+    @app.route("/market-insights")
+    def market_insights_page():
+        return render_template("market_insights.html")
 
     @app.route("/farmer-dashboard")
     def farmer_dashboard():
@@ -70,6 +76,8 @@ def create_app():
     app.register_blueprint(bidding_bp)
     app.register_blueprint(transactions_bp)
     app.register_blueprint(equipment_bp)
+    app.register_blueprint(assistant_bp)
+    app.register_blueprint(market_bp)
 
     # HTTP error handler
     @app.errorhandler(HTTPException)

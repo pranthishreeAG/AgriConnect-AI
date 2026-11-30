@@ -51,8 +51,11 @@
             <button type="submit" class="btn btn-success" id="sendButton">
                 Send ➤
             </button>
+            <button type="button" class="btn btn-outline-success" id="voiceButton" aria-label="Speak your question">🎙 Speak</button>
         </form>
 
+        <button type="button" class="btn btn-link px-0" id="stopSpeechButton">Stop voice reply</button>
+        <small class="d-block text-muted">Voice input and spoken replies use your browser and support English and Kannada where available.</small>
         <div id="chatStatus" role="status"></div>
 
     </div>
@@ -70,6 +73,32 @@ document.addEventListener("DOMContentLoaded", function () {
     const languageSelect = document.getElementById("language");
     const chatStatus = document.getElementById("chatStatus");
     const sendButton = document.getElementById("sendButton");
+    const voiceButton = document.getElementById("voiceButton");
+    const stopSpeechButton = document.getElementById("stopSpeechButton");
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+        voiceButton.disabled = true;
+        voiceButton.title = "Voice input is not supported by this browser.";
+    }
+
+    voiceButton.addEventListener("click", () => {
+        if (!SpeechRecognition) return;
+        const recognition = new SpeechRecognition();
+        recognition.lang = languageSelect.value === "Kannada" ? "kn-IN" : "en-IN";
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+        chatStatus.textContent = "Listening…";
+        recognition.onresult = event => {
+            userMessage.value = event.results[0][0].transcript;
+            chatStatus.textContent = "Voice input received. Press Send to ask.";
+        };
+        recognition.onerror = () => { chatStatus.textContent = "Could not recognize speech. You can type your question instead."; };
+        recognition.onend = () => { if (chatStatus.textContent === "Listening…") chatStatus.textContent = ""; };
+        recognition.start();
+    });
+
+    stopSpeechButton.addEventListener("click", () => window.speechSynthesis?.cancel());
 
     function addMessage(message, sender) {
 
@@ -131,6 +160,12 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             addMessage(result.data.reply, "assistant");
+            if ("speechSynthesis" in window && window.SpeechSynthesisUtterance) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(result.data.reply);
+                utterance.lang = language === "Kannada" ? "kn-IN" : "en-IN";
+                window.speechSynthesis.speak(utterance);
+            }
 
             chatStatus.textContent = "";
 

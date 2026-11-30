@@ -6,6 +6,7 @@ from flask import Blueprint, current_app, request, session
 from api_responses import error_response, success_response
 from database import get_db_connection
 from routes.decorators import role_required
+from services.reward_service import SUCCESSFUL_TRANSACTION_POINTS, award_points
 
 
 wallet_bp = Blueprint("wallet", __name__, url_prefix="/api/wallet")
@@ -309,7 +310,7 @@ def pay_for_transaction():
         with connection.cursor() as cursor:
             cursor.execute(
                 """
-                SELECT transaction_id, buyer_id, total_amount, payment_status
+                SELECT transaction_id, buyer_id, farmer_id, total_amount, payment_status
                 FROM transactions
                 WHERE transaction_id = %s
                 FOR UPDATE
@@ -390,6 +391,16 @@ def pay_for_transaction():
                 (transaction_id,),
             )
 
+        award_points(
+            connection, buyer_id, SUCCESSFUL_TRANSACTION_POINTS,
+            f"Reward for completed transaction {transaction_id}",
+            "transaction", transaction_id
+        )
+        award_points(
+            connection, sale["farmer_id"], SUCCESSFUL_TRANSACTION_POINTS,
+            f"Reward for completed transaction {transaction_id}",
+            "transaction", transaction_id
+        )
         connection.commit()
 
         return success_response(

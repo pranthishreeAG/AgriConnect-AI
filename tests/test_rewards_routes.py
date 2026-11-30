@@ -51,6 +51,26 @@ class RewardsRouteTests(unittest.TestCase):
         self.assertEqual(response.json["data"]["history"], [])
         self.assertEqual(cursor.execute.call_args.args[1], (23,))
 
+    def test_redemption_requires_buyer_role(self):
+        self._login(user_id=23, role="farmer")
+        with patch("routes.rewards.get_db_connection") as get_connection:
+            response = self.client.post(
+                "/api/rewards/redeem",
+                json={"equipment_id": 1, "points": 5},
+            )
+        self.assertEqual(response.status_code, 403)
+        get_connection.assert_not_called()
+
+    def test_invalid_redemption_is_rejected_before_database_access(self):
+        self._login(user_id=23, role="buyer")
+        with patch("routes.rewards.get_db_connection") as get_connection:
+            response = self.client.post(
+                "/api/rewards/redeem",
+                json={"equipment_id": 1, "points": -5},
+            )
+        self.assertEqual(response.status_code, 400)
+        get_connection.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main()

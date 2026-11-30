@@ -79,11 +79,12 @@ class WalletRouteTests(unittest.TestCase):
         self._login()
         connection, cursor = self._connection()
         cursor.fetchone.side_effect = [
-            {"transaction_id": 6, "buyer_id": 12,
+            {"transaction_id": 6, "buyer_id": 12, "farmer_id": 22,
              "total_amount": Decimal("30.00"), "payment_status": "pending"},
             {"wallet_id": 4, "balance": Decimal("100.00")},
         ]
-        with patch("routes.wallet.get_db_connection", return_value=connection):
+        with patch("routes.wallet.get_db_connection", return_value=connection), \
+             patch("routes.wallet.award_points") as award:
             response = self.client.post(
                 "/api/wallet/pay", json={"transaction_id": 6, "amount": 1}
             )
@@ -92,6 +93,7 @@ class WalletRouteTests(unittest.TestCase):
         self.assertEqual(response.json["data"]["payment_status"], "paid")
         self.assertEqual(cursor.execute.call_args_list[2].args[1], (Decimal("70.00"), 4))
         self.assertEqual(cursor.execute.call_args_list[4].args[1], (6,))
+        self.assertEqual(award.call_count, 2)
         connection.commit.assert_called_once()
 
     def test_duplicate_payment_is_rejected(self):

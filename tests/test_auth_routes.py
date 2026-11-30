@@ -105,7 +105,11 @@ class AuthRouteTests(unittest.TestCase):
         self.assertEqual(response.json["data"]["user_id"], 21)
         self.assertNotIn("password", response.json["data"])
         self.assertNotIn("password_hash", response.json["data"])
-        stored_hash = cursor.execute.call_args.args[1][3]
+        user_insert = next(
+            call for call in cursor.execute.call_args_list
+            if "INSERT INTO users" in call.args[0]
+        )
+        stored_hash = user_insert.args[1][3]
         self.assertNotEqual(stored_hash, "demo-password")
         self.assertTrue(check_password_hash(stored_hash, "demo-password"))
         connection.commit.assert_called_once()
