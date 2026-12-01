@@ -1,0 +1,87 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | AgriConnect AI{% endblock %}
+
+{% block content %}
+
+<section class="py-5">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h1>🛠️ Admin Dashboard</h1>
+            <p class="text-muted">
+                Manage and monitor AgriConnect AI.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- EQUIPMENT ORDERS -->
+            <div class="col-md-6">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        <h3>📦 Equipment Orders</h3>
+                        <p>
+                            View farmer equipment orders and update their status.
+                        </p>
+                        <a href="/admin/equipment-orders"
+                           class="btn btn-success">
+                            Manage Equipment Orders
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MARKET PRICE MANAGEMENT -->
+            <div class="col-md-6">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        <h3>📊 Market Price Management</h3>
+                        <p>
+                            Add crop prices and manage agricultural market records.
+                        </p>
+                        <a href="/admin/market-prices"
+                           class="btn btn-success">
+                            Manage Market Prices
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MARKET ANALYSIS -->
+            <div class="col-md-6">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        <h3>📈 Market Analysis</h3>
+                        <p>
+                            View and compare crop prices across markets.
+                        </p>
+                        <a href="/market-analysis"
+                           class="btn btn-outline-success">
+                            View Market Analysis
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOMEPAGE -->
+            <div class="col-md-6">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        <h3>🏠 Home</h3>
+                        <p>
+                            Return to the AgriConnect AI homepage.
+                        </p>
+                        <a href="/" class="btn btn-outline-success">
+                            Visit Homepage
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

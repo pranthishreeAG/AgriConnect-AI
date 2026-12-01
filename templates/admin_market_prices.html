@@ -1,0 +1,112 @@
+
+{% extends "base.html" %}
+
+{% block title %}Manage Market Prices | AgriConnect AI{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+    <div class="text-center mb-4">
+        <h1 class="text-success fw-bold">Market Price Management</h1>
+        <p class="text-muted">Add crop prices for different agricultural markets.</p>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+
+            <h4 class="text-success mb-4">Add New Market Price</h4>
+
+            <form id="marketPriceForm">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Crop Name *</label>
+                        <input type="text" class="form-control"
+                               id="cropName" required maxlength="100"
+                               placeholder="Example: Rice">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Market Name *</label>
+                        <input type="text" class="form-control"
+                               id="marketName" required maxlength="150"
+                               placeholder="Example: APMC Market">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">District</label>
+                        <input type="text" class="form-control"
+                               id="district" maxlength="100"
+                               placeholder="Example: Shivamogga">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">State</label>
+                        <input type="text" class="form-control"
+                               id="state" maxlength="100"
+                               placeholder="Example: Karnataka">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Minimum Price *</label>
+                        <input type="number" class="form-control"
+                               id="minPrice" min="0" step="0.01" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Maximum Price *</label>
+                        <input type="number" class="form-control"
+                               id="maxPrice" min="0" step="0.01" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Modal Price *</label>
+                        <input type="number" class="form-control"
+                               id="modalPrice" min="0" step="0.01" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Price Unit</label>
+                        <select class="form-select" id="priceUnit">
+                            <option value="quintal">Per Quintal</option>
+                            <option value="kg">Per Kg</option>
+                            <option value="tonne">Per Tonne</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Recorded Date *</label>
+                        <input type="date" class="form-control"
+                               id="recordedDate" required>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Source</label>
+                        <input type="text" class="form-control"
+                               id="source" maxlength="255"
+                               placeholder="Example: Demo data / Official source">
+                    </div>
+
+                </div>
+
+                <div id="formMessage" class="mt-3"></div>
+
+                <button type="submit" class="btn btn-success mt-3">
+                    Add Market Price
+                </button>
+
+                <a href="/market-analysis"
+                   class="btn btn-outline-secondary mt-3">
+                    View Market Analysis
+                </a>
+
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/admin_market_prices.js') }}"></script>
+{% endblock %}

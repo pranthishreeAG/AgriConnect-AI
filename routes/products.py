@@ -253,6 +253,68 @@ def get_products():
             conn.close()
 
 
+# NEW: Retrieve only the logged-in farmer's products
+@products_bp.route("/api/products/my", methods=["GET"])
+@role_required("farmer")
+def get_my_products():
+    conn = None
+
+    try:
+        conn = get_db_connection()
+
+        with conn.cursor() as cursor:
+            cursor.execute(
+                """
+                SELECT
+                    product_id,
+                    farmer_id,
+                    crop_name,
+                    description,
+                    quantity,
+                    unit,
+                    quality_grade,
+                    expected_price,
+                    minimum_price,
+                    harvest_date,
+                    location,
+                    image_path,
+                    status,
+                    created_at
+                FROM products
+                WHERE farmer_id = %s
+                ORDER BY created_at DESC
+                """,
+                (session["user_id"],),
+            )
+
+            products = cursor.fetchall()
+
+        for product in products:
+            for field in ("quantity", "expected_price", "minimum_price"):
+                if product.get(field) is not None:
+                    product[field] = float(product[field])
+
+            for field in ("harvest_date", "created_at"):
+                if product.get(field):
+                    product[field] = product[field].isoformat()
+
+        return success_response(
+            data={"products": products},
+            message="Your products retrieved successfully",
+        )
+
+    except Exception:
+        current_app.logger.exception("Farmer products retrieval failed")
+        return error_response(
+            "Unable to retrieve your products",
+            status_code=500,
+        )
+
+    finally:
+        if conn:
+            conn.close()
+
+
 @products_bp.route("/api/products/<int:product_id>", methods=["GET"])
 def get_product(product_id):
     conn = None

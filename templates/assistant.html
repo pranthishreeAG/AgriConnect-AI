@@ -1,4 +1,4 @@
-```html
+
 {% extends "base.html" %}
 
 {% block title %}AI Assistant | AgriConnect AI{% endblock %}
@@ -27,7 +27,6 @@
             <label for="language">Choose Language:</label>
             <select id="language">
                 <option value="English">English</option>
-                <option value="Kannada">ಕನ್ನಡ (Kannada)</option>
             </select>
         </div>
 
@@ -35,7 +34,7 @@
             <div class="chat-bubble assistant-message">
                 <strong>AgriConnect Assistant</strong>
                 <p>Hello! Welcome to AgriConnect AI.</p>
-                <p>You can ask me about crops, farming practices, agricultural markets and more.</p>
+                <p>Ask me about crops, irrigation, fertilizers, pests and farming practices.</p>
             </div>
         </div>
 
@@ -45,6 +44,7 @@
                 id="userMessage"
                 placeholder="Type your agriculture question..."
                 autocomplete="off"
+                maxlength="1000"
                 required
             >
 
@@ -67,18 +67,19 @@ document.addEventListener("DOMContentLoaded", function () {
     const chatForm = document.getElementById("chatForm");
     const userMessage = document.getElementById("userMessage");
     const chatMessages = document.getElementById("chatMessages");
-    const languageSelect = document.getElementById("language");
     const chatStatus = document.getElementById("chatStatus");
     const sendButton = document.getElementById("sendButton");
 
     function addMessage(message, sender) {
 
         const bubble = document.createElement("div");
+
         bubble.className = sender === "user"
             ? "chat-bubble user-message"
             : "chat-bubble assistant-message";
 
         const label = document.createElement("strong");
+
         label.textContent = sender === "user"
             ? "You"
             : "AgriConnect Assistant";
@@ -98,7 +99,6 @@ document.addEventListener("DOMContentLoaded", function () {
         event.preventDefault();
 
         const message = userMessage.value.trim();
-        const language = languageSelect.value;
 
         if (!message) return;
 
@@ -117,8 +117,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    message: message,
-                    language: language
+                    message: message
                 })
             });
 
@@ -131,7 +130,6 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             addMessage(result.data.reply, "assistant");
-
             chatStatus.textContent = "";
 
         } catch (error) {
@@ -144,9 +142,9 @@ document.addEventListener("DOMContentLoaded", function () {
             userMessage.focus();
 
         }
+
     });
 
 });
 </script>
 {% endblock %}
-```

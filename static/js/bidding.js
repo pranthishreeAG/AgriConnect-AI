@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 );
             }
 
-            currentProduct = result.data;
+            currentProduct = result.data.product;
 
             const product = currentProduct;
 
@@ -215,4 +215,3 @@ document.addEventListener("DOMContentLoaded", function () {
     loadProduct();
 
 });
-```

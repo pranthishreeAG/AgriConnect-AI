@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 throw new Error(result.message || "Unable to load products.");
             }
 
-            const products = result.data;
+            const products = result.data.products;
 
             if (!Array.isArray(products) || products.length === 0) {
                 productContainer.innerHTML = `
@@ -114,4 +114,3 @@ document.addEventListener("DOMContentLoaded", function () {
     loadProducts();
 
 });
-```

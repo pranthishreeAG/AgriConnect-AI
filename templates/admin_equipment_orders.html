@@ -1,0 +1,19 @@
+
+{% extends "base.html" %}
+
+{% block title %}Equipment Orders | Admin{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <h2 class="text-success mb-2">Equipment Orders Management</h2>
+    <p>View and manage equipment orders placed by farmers.</p>
+
+    <div id="adminEquipmentOrders">
+        Loading equipment orders...
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/admin_equipment_orders.js') }}"></script>
+{% endblock %}

@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 
 {% block title %}Farmer Dashboard | AgriConnect AI{% endblock %}
@@ -12,34 +13,32 @@
     </div>
 </section>
 
-<section>
+<section class="py-4">
     <div class="container">
 
-        <!-- OVERVIEW -->
-        <h3 class="section-title">Your Overview</h3>
-
+        <!-- OVERVIEW CARDS -->
         <div class="row g-4 mb-5">
 
             <div class="col-md-4">
-                <div class="dashboard-card">
-                    <div class="feature-icon">🌱</div>
-                    <h3>—</h3>
+                <div class="card shadow-sm p-4 text-center h-100">
+                    <h2>🌱</h2>
+                    <h3 id="totalProductsCount">—</h3>
                     <p>Total Products Listed</p>
                 </div>
             </div>
 
             <div class="col-md-4">
-                <div class="dashboard-card">
-                    <div class="feature-icon">🔨</div>
-                    <h3>—</h3>
+                <div class="card shadow-sm p-4 text-center h-100">
+                    <h2>🔨</h2>
+                    <h3 id="activeBidsCount">—</h3>
                     <p>Active Bids Received</p>
                 </div>
             </div>
 
             <div class="col-md-4">
-                <div class="dashboard-card">
-                    <div class="feature-icon">🤝</div>
-                    <h3>—</h3>
+                <div class="card shadow-sm p-4 text-center h-100">
+                    <h2>🤝</h2>
+                    <h3 id="completedTransactionsCount">—</h3>
                     <p>Completed Transactions</p>
                 </div>
             </div>
@@ -47,187 +46,327 @@
         </div>
 
         <!-- QUICK ACTIONS -->
-        <h3 class="section-title">Quick Actions</h3>
+        <h3 class="mb-3">Quick Actions</h3>
 
-        <div class="row g-4 mb-5">
+        <div class="row g-3 mb-5">
 
-            <div class="col-md-4">
-                <div class="feature-card">
-                    <div class="feature-icon">📦</div>
-                    <h4>Add Crop Listing</h4>
-                    <p class="text-muted">List your agricultural products for buyers.</p>
-                    <a href="#addProduct" class="btn btn-success">Add Product</a>
-                </div>
+            <div class="col-md-3">
+                <a href="#addProduct" class="btn btn-success w-100 p-3">
+                    ➕ Add Crop Listing
+                </a>
             </div>
 
-            <div class="col-md-4">
-                <div class="feature-card">
-                    <div class="feature-icon">🛒</div>
-                    <h4>Explore Marketplace</h4>
-                    <p class="text-muted">Explore agricultural products and listings.</p>
-                    <a href="/market" class="btn btn-success">Explore Market</a>
-                </div>
+            <div class="col-md-3">
+                <a href="/market" class="btn btn-outline-success w-100 p-3">
+                    🛒 Explore Marketplace
+                </a>
             </div>
 
-            <div class="col-md-4">
-                <div class="feature-card">
-                    <div class="feature-icon">🤖</div>
-                    <h4>AI Assistant</h4>
-                    <p class="text-muted">Get agricultural information and assistance.</p>
-                    <a href="/assistant" class="btn btn-success">Open Assistant</a>
-                </div>
+            <div class="col-md-3">
+                <a href="/market-analysis" class="btn btn-outline-success w-100 p-3">
+                    📊 Market Price Analysis
+                </a>
+            </div>
+
+            <div class="col-md-3">
+                <a href="/assistant" class="btn btn-outline-primary w-100 p-3">
+                    🤖 AI Assistant
+                </a>
+            </div>
+
+            <div class="col-md-3">
+                <a href="/transactions" class="btn btn-outline-dark w-100 p-3">
+                    📋 My Transactions
+                </a>
+            </div>
+
+            <div class="col-md-3">
+                <a href="/equipment" class="btn btn-outline-warning w-100 p-3">
+                    🚜 Equipment Marketplace
+                </a>
+            </div>
+
+            <div class="col-md-3">
+                <a href="/notifications" class="btn btn-outline-success w-100 p-3">
+                    🔔 My Notifications
+                </a>
             </div>
 
         </div>
+
+        <!-- MY CROP LISTINGS AND BIDS -->
+        <section class="mb-5">
+            <h3 class="mb-3">🌾 My Crop Listings & Bids</h3>
+
+            <div id="farmerProductsContainer">
+                Loading your crop listings...
+            </div>
+        </section>
 
         <!-- ADD PRODUCT FORM -->
-        <div id="addProduct" class="form-container" style="max-width:800px;">
+        <section id="addProduct" class="mb-5">
 
-            <h3 class="text-success mb-2">🌾 Add Your Crop Listing</h3>
+            <div class="card shadow-sm p-4">
 
-            <p class="text-muted mb-4">
-                Enter your crop details to make your product available in the marketplace.
-            </p>
+                <h3 class="mb-4">➕ Add a New Crop Listing</h3>
 
-            <div id="productMessage" class="alert d-none"></div>
+                <div id="productMessage" class="mb-3"></div>
 
-            <form id="productForm" enctype="multipart/form-data">
+                <form id="productForm" enctype="multipart/form-data">
 
-                <div class="mb-3">
-                    <label class="form-label">Crop Name *</label>
-                    <input type="text" class="form-control"
-                           name="crop_name" required>
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label">Description</label>
-                    <textarea class="form-control"
-                              name="description" rows="3"></textarea>
-                </div>
-
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">Quantity *</label>
-                        <input type="number" step="0.01" min="0.01"
-                               class="form-control" name="quantity" required>
+                    <div class="mb-3">
+                        <label for="crop_name" class="form-label">
+                            Crop Name
+                        </label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="crop_name"
+                            name="crop_name"
+                            required
+                        >
                     </div>
 
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">Unit *</label>
-                        <select class="form-select" name="unit" required>
-                            <option value="">Select unit</option>
-                            <option value="kg">Kilogram</option>
-                            <option value="quintal">Quintal</option>
-                            <option value="ton">Ton</option>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">
+                            Description
+                        </label>
+                        <textarea
+                            class="form-control"
+                            id="description"
+                            name="description"
+                            rows="3"
+                        ></textarea>
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label for="quantity" class="form-label">
+                                Quantity
+                            </label>
+                            <input
+                                type="number"
+                                step="0.01"
+                                min="0.01"
+                                class="form-control"
+                                id="quantity"
+                                name="quantity"
+                                required
+                            >
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="unit" class="form-label">
+                                Unit
+                            </label>
+                            <select
+                                class="form-select"
+                                id="unit"
+                                name="unit"
+                                required
+                            >
+                                <option value="kg">Kilogram (kg)</option>
+                                <option value="quintal">Quintal</option>
+                                <option value="ton">Ton</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="quality_grade" class="form-label">
+                            Quality Grade
+                        </label>
+                        <select
+                            class="form-select"
+                            id="quality_grade"
+                            name="quality_grade"
+                            required
+                        >
+                            <option value="A">Grade A</option>
+                            <option value="B">Grade B</option>
+                            <option value="C">Grade C</option>
                         </select>
                     </div>
-                </div>
 
-                <div class="mb-3">
-                    <label class="form-label">Quality Grade</label>
-                    <select class="form-select" name="quality_grade">
-                        <option value="">Select quality</option>
-                        <option value="Grade A">Grade A</option>
-                        <option value="Grade B">Grade B</option>
-                        <option value="Grade C">Grade C</option>
-                    </select>
-                </div>
+                    <div class="row">
 
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">Expected Price (₹) *</label>
-                        <input type="number" step="0.01" min="0.01"
-                               class="form-control"
-                               name="expected_price" required>
+                        <div class="col-md-6 mb-3">
+                            <label for="expected_price" class="form-label">
+                                Expected Price (₹ per unit)
+                            </label>
+                            <input
+                                type="number"
+                                step="0.01"
+                                min="0.01"
+                                class="form-control"
+                                id="expected_price"
+                                name="expected_price"
+                                required
+                            >
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="minimum_price" class="form-label">
+                                Minimum Acceptable Price (₹ per unit)
+                            </label>
+                            <input
+                                type="number"
+                                step="0.01"
+                                min="0.01"
+                                class="form-control"
+                                id="minimum_price"
+                                name="minimum_price"
+                                required
+                            >
+                        </div>
+
                     </div>
 
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">Minimum Price (₹) *</label>
-                        <input type="number" step="0.01" min="0.01"
-                               class="form-control"
-                               name="minimum_price" required>
+                    <div class="mb-3">
+                        <label for="harvest_date" class="form-label">
+                            Harvest Date
+                        </label>
+                        <input
+                            type="date"
+                            class="form-control"
+                            id="harvest_date"
+                            name="harvest_date"
+                        >
                     </div>
-                </div>
 
-                <div class="mb-3">
-                    <label class="form-label">Harvest Date</label>
-                    <input type="date" class="form-control" name="harvest_date">
-                </div>
+                    <div class="mb-3">
+                        <label for="location" class="form-label">
+                            Location
+                        </label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="location"
+                            name="location"
+                            placeholder="Enter your location"
+                            required
+                        >
+                    </div>
 
-                <div class="mb-3">
-                    <label class="form-label">Location</label>
-                    <input type="text" class="form-control"
-                           name="location"
-                           placeholder="Enter crop location">
-                </div>
+                    <div class="mb-3">
+                        <label for="image" class="form-label">
+                            Crop Image
+                        </label>
+                        <input
+                            type="file"
+                            class="form-control"
+                            id="image"
+                            name="image"
+                            accept=".jpg,.jpeg,.png,.webp"
+                        >
+                    </div>
 
-                <div class="mb-4">
-                    <label class="form-label">Crop Image</label>
-                    <input type="file" class="form-control"
-                           name="image" accept="image/*">
-                </div>
+                    <button
+                        type="submit"
+                        class="btn btn-success"
+                        id="productButton"
+                    >
+                        Add Crop Listing
+                    </button>
 
-                <button type="submit" class="btn btn-success w-100"
-                        id="productButton">
-                    Submit Crop Listing →
-                </button>
+                </form>
 
-            </form>
-        </div>
+            </div>
+
+        </section>
+
+        <!-- MY EQUIPMENT ORDERS -->
+        <section class="mb-5">
+            <h2 class="text-success mb-3">🚜 My Equipment Orders</h2>
+
+            <div id="farmerEquipmentOrders">
+                Loading equipment orders...
+            </div>
+        </section>
 
     </div>
 </section>
 
 {% endblock %}
 
+
 {% block extra_js %}
+
+<!-- FARMER DASHBOARD JAVASCRIPT -->
+<script src="{{ url_for('static', filename='js/farmer_dashboard.js') }}"></script>
+
+<!-- PRODUCT UPLOAD SCRIPT -->
 <script>
-document.getElementById("productForm").addEventListener("submit", async function(event) {
-    event.preventDefault();
+document.addEventListener("DOMContentLoaded", function () {
 
-    const form = this;
-    const message = document.getElementById("productMessage");
-    const button = document.getElementById("productButton");
+    const productForm = document.getElementById("productForm");
+    const productMessage = document.getElementById("productMessage");
+    const productButton = document.getElementById("productButton");
 
-    const formData = new FormData(form);
+    productForm.addEventListener("submit", async function (event) {
 
-    const expected = Number(formData.get("expected_price"));
-    const minimum = Number(formData.get("minimum_price"));
+        event.preventDefault();
 
-    if (minimum > expected) {
-        message.textContent = "Minimum price cannot exceed expected price.";
-        message.className = "alert alert-danger";
-        return;
-    }
+        const formData = new FormData(productForm);
 
-    button.disabled = true;
-    button.textContent = "Submitting...";
-    message.className = "alert d-none";
+        const expectedPrice = parseFloat(formData.get("expected_price"));
+        const minimumPrice = parseFloat(formData.get("minimum_price"));
 
-    try {
-        const response = await fetch("/api/products", {
-            method: "POST",
-            credentials: "same-origin",
-            body: formData
-        });
-
-        const result = await response.json();
-
-        if (!response.ok || !result.success) {
-            throw new Error(result.message || "Unable to submit listing.");
+        if (minimumPrice > expectedPrice) {
+            productMessage.className = "alert alert-danger";
+            productMessage.textContent =
+                "Minimum price cannot be greater than expected price.";
+            return;
         }
 
-        message.textContent = result.message || "Crop listing submitted successfully!";
-        message.className = "alert alert-success";
-        form.reset();
+        productButton.disabled = true;
+        productButton.textContent = "Uploading...";
 
-    } catch (error) {
-        message.textContent = error.message;
-        message.className = "alert alert-danger";
-    } finally {
-        button.disabled = false;
-        button.textContent = "Submit Crop Listing →";
-    }
+        productMessage.textContent = "";
+
+        try {
+
+            const response = await fetch("/api/products", {
+                method: "POST",
+                credentials: "same-origin",
+                body: formData
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(
+                    result.message || "Unable to upload crop listing."
+                );
+            }
+
+            productMessage.className = "alert alert-success";
+            productMessage.textContent =
+                result.message || "Crop listing added successfully!";
+
+            productForm.reset();
+
+            await loadFarmerDashboard();
+
+        } catch (error) {
+
+            console.error("Product upload error:", error);
+
+            productMessage.className = "alert alert-danger";
+            productMessage.textContent = error.message;
+
+        } finally {
+
+            productButton.disabled = false;
+            productButton.textContent = "Add Crop Listing";
+
+        }
+
+    });
+
 });
 </script>
+
 {% endblock %}

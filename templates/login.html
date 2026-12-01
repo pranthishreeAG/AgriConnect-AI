@@ -132,10 +132,15 @@
 
             if (role === "farmer") {
                 window.location.href = "/farmer-dashboard";
+
             } else if (role === "buyer") {
                 window.location.href = "/buyer-dashboard";
+
+            } else if (role === "admin") {
+                window.location.href = "/admin-dashboard";
+
             } else {
-                window.location.href = "/";
+                throw new Error("Invalid user role.");
             }
 
         } catch (error) {

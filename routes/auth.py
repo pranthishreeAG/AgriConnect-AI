@@ -54,6 +54,11 @@ def register():
     if error_message:
         return error_response(message=error_message, status_code=400)
 
+    if user_data["role"] not in ("farmer", "buyer"):
+        return error_response(
+        message="Invalid registration role",
+        status_code=403
+    )
     connection = None
 
     try:

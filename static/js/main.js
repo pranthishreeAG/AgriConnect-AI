@@ -1,7 +1,6 @@
 
 document.addEventListener("DOMContentLoaded", function () {
-
-    // Highlight the active navigation link
+    // Highlight active navigation link
     const currentPath = window.location.pathname;
 
     document.querySelectorAll(".navbar-nav .nav-link").forEach(link => {
@@ -13,7 +12,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    // Automatically close Bootstrap mobile navigation after clicking a link
+    // Close Bootstrap mobile navigation after clicking a link
     const navbarCollapse = document.querySelector(".navbar-collapse");
 
     if (navbarCollapse && typeof bootstrap !== "undefined") {
@@ -29,25 +28,19 @@ document.addEventListener("DOMContentLoaded", function () {
     // Show/hide password fields
     document.querySelectorAll("[data-toggle-password]").forEach(button => {
         button.addEventListener("click", function () {
-            const input = document.getElementById(
-                button.dataset.togglePassword
-            );
+            const input = document.getElementById(button.dataset.togglePassword);
 
             if (!input) return;
 
             input.type = input.type === "password" ? "text" : "password";
-
-            button.textContent =
-                input.type === "password" ? "Show" : "Hide";
+            button.textContent = input.type === "password" ? "Show" : "Hide";
         });
     });
 
-    // Display current year in footer
+    // Display current year
     const yearElement = document.getElementById("currentYear");
 
     if (yearElement) {
         yearElement.textContent = new Date().getFullYear();
     }
-
 });
-```

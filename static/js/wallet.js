@@ -27,9 +27,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Load wallet balance
     async function loadWallet() {
-
         try {
-
             const response = await fetch("/api/wallet", {
                 credentials: "same-origin"
             });
@@ -44,18 +42,14 @@ document.addEventListener("DOMContentLoaded", function () {
                 "₹ " + formatAmount(result.data.balance);
 
         } catch (error) {
-
             walletBalance.textContent = "Unavailable";
             depositMessage.textContent = error.message;
-
         }
     }
 
     // Load wallet transaction history
     async function loadHistory() {
-
         try {
-
             const response = await fetch("/api/wallet/history", {
                 credentials: "same-origin"
             });
@@ -68,18 +62,15 @@ document.addEventListener("DOMContentLoaded", function () {
                 );
             }
 
-            const history = Array.isArray(result.data)
-                ? result.data
-                : [];
+            // Backend returns transactions inside result.data.transactions
+            const history = result.data?.transactions || [];
 
-            if (history.length === 0) {
-
+            if (!Array.isArray(history) || history.length === 0) {
                 historyTable.innerHTML = `
                     <tr>
                         <td colspan="5">No transactions found.</td>
                     </tr>
                 `;
-
                 return;
             }
 
@@ -94,19 +85,18 @@ document.addEventListener("DOMContentLoaded", function () {
             `).join("");
 
         } catch (error) {
+            console.error("Wallet history error:", error);
 
             historyTable.innerHTML = `
                 <tr>
                     <td colspan="5">${escapeHTML(error.message)}</td>
                 </tr>
             `;
-
         }
     }
 
     // Add demo funds
     depositForm.addEventListener("submit", async function (event) {
-
         event.preventDefault();
 
         const amount = Number(
@@ -118,24 +108,24 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
+        const submitButton = depositForm.querySelector(
+            'button[type="submit"]'
+        );
+
+        if (submitButton) submitButton.disabled = true;
+
         depositMessage.textContent = "Adding demo funds...";
 
         try {
-
             const response = await fetch("/api/wallet/deposit", {
-
                 method: "POST",
-
                 credentials: "same-origin",
-
                 headers: {
                     "Content-Type": "application/json"
                 },
-
                 body: JSON.stringify({
                     amount: amount
                 })
-
             });
 
             const result = await response.json();
@@ -153,11 +143,11 @@ document.addEventListener("DOMContentLoaded", function () {
             await loadHistory();
 
         } catch (error) {
-
             depositMessage.textContent = error.message;
 
+        } finally {
+            if (submitButton) submitButton.disabled = false;
         }
-
     });
 
     // Initial loading
@@ -165,4 +155,3 @@ document.addEventListener("DOMContentLoaded", function () {
     loadHistory();
 
 });
-```

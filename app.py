@@ -11,13 +11,21 @@ from routes.wallet import wallet_bp
 from routes.products import products_bp
 from routes.bidding import bidding_bp
 from routes.transactions import transactions_bp
+from routes.equipment import equipment_bp
+from routes.decorators import page_role_required
+from routes.assistant import assistant_bp
+from routes.market_prices import market_prices_bp
+from routes.notifications import notifications_bp
 
 
 def create_app():
     app = Flask(__name__)
     app.config.from_object(Config)
 
-    # Frontend pages
+    # --------------------------------------------------
+    # FRONTEND PAGES
+    # --------------------------------------------------
+
     @app.route("/")
     def home():
         return render_template("index.html")
@@ -34,13 +42,42 @@ def create_app():
     def market_page():
         return render_template("market.html")
 
+    # --------------------------------------------------
+    # ROLE-PROTECTED DASHBOARDS
+    # --------------------------------------------------
+
     @app.route("/farmer-dashboard")
+    @page_role_required("farmer")
     def farmer_dashboard():
         return render_template("farmer_dashboard.html")
 
     @app.route("/buyer-dashboard")
+    @page_role_required("buyer")
     def buyer_dashboard():
         return render_template("buyer_dashboard.html")
+
+    @app.route("/admin-dashboard")
+    @page_role_required("admin")
+    def admin_dashboard():
+        return render_template("admin_dashboard.html")
+
+    @app.route("/admin/equipment-orders")
+    @page_role_required("admin")
+    def admin_equipment_orders_page():
+        return render_template("admin_equipment_orders.html")
+
+    @app.route("/admin/market-prices")
+    @page_role_required("admin")
+    def admin_market_prices_page():
+        return render_template("admin_market_prices.html")
+
+    # --------------------------------------------------
+    # OTHER FRONTEND PAGES
+    # --------------------------------------------------
+
+    @app.route("/transactions")
+    def transactions_page():
+        return render_template("transactions.html")
 
     @app.route("/product/<int:product_id>")
     def product_details(product_id):
@@ -57,19 +94,42 @@ def create_app():
     def assistant_page():
         return render_template("assistant.html")
 
+    @app.route("/market-analysis")
+    def market_analysis_page():
+        return render_template("market_analysis.html")
+
     @app.route("/equipment")
     def equipment_page():
         return render_template("equipment.html")
 
-    # Backend API modules
+    # --------------------------------------------------
+    # FARMER NOTIFICATIONS PAGE
+    # --------------------------------------------------
+
+    @app.route("/notifications")
+    @page_role_required("farmer")
+    def notifications_page():
+        return render_template("notifications.html")
+
+    # --------------------------------------------------
+    # BACKEND API BLUEPRINTS
+    # --------------------------------------------------
+
     app.register_blueprint(auth_bp)
     app.register_blueprint(rewards_bp)
     app.register_blueprint(wallet_bp)
     app.register_blueprint(products_bp)
     app.register_blueprint(bidding_bp)
     app.register_blueprint(transactions_bp)
+    app.register_blueprint(equipment_bp)
+    app.register_blueprint(assistant_bp)
+    app.register_blueprint(market_prices_bp)
+    app.register_blueprint(notifications_bp)
 
-    # HTTP error handler
+    # --------------------------------------------------
+    # HTTP ERROR HANDLER
+    # --------------------------------------------------
+
     @app.errorhandler(HTTPException)
     def handle_http_error(error):
         status_code = error.code or 500
@@ -86,15 +146,18 @@ def create_app():
 
         return error_response(
             message=message,
-            status_code=status_code,
+            status_code=status_code
         )
 
-    # Internal server error handler
+    # --------------------------------------------------
+    # INTERNAL SERVER ERROR HANDLER
+    # --------------------------------------------------
+
     @app.errorhandler(500)
     def internal_server_error(_error):
         return error_response(
             message="An internal server error occurred",
-            status_code=500,
+            status_code=500
         )
 
     return app

@@ -1,0 +1,100 @@
+
+{% extends "base.html" %}
+
+{% block title %}Market Price Analysis | AgriConnect AI{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="text-center mb-4">
+        <h1 class="fw-bold text-success">Market Price Analysis</h1>
+        <p class="text-muted">
+            Compare crop prices across different agricultural markets.
+        </p>
+        <span class="badge bg-warning text-dark">Demo Data</span>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h5 class="mb-3">Search Market Prices</h5>
+
+            <div class="row g-3">
+
+                <div class="col-md-3">
+                    <label class="form-label">Crop Name</label>
+                    <input type="text" id="cropFilter"
+                           class="form-control"
+                           placeholder="Example: Rice">
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">District</label>
+                    <input type="text" id="districtFilter"
+                           class="form-control"
+                           placeholder="Example: Shivamogga">
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">State</label>
+                    <input type="text" id="stateFilter"
+                           class="form-control"
+                           placeholder="Example: Karnataka">
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Market Name</label>
+                    <input type="text" id="marketFilter"
+                           class="form-control"
+                           placeholder="Example: APMC">
+                </div>
+
+                <div class="col-12">
+                    <button class="btn btn-success"
+                            onclick="loadMarketPrices()">
+                        Search Prices
+                    </button>
+
+                    <button class="btn btn-outline-secondary"
+                            onclick="resetFilters()">
+                        Reset
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- STATUS -->
+    <div id="marketStatus" class="text-center my-3">
+        Loading market prices...
+    </div>
+
+    <!-- MARKET PRICE CARDS -->
+    <div class="row g-4" id="marketPricesContainer"></div>
+
+    <!-- CHART -->
+    <div class="card shadow-sm mt-5">
+        <div class="card-body">
+            <h4 class="text-success mb-3">
+                Market Price Comparison
+            </h4>
+
+            <p class="text-muted small">
+                Comparison of modal prices for the displayed records.
+                Values are in the unit specified by each record.
+            </p>
+
+            <canvas id="marketPriceChart"></canvas>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/market_analysis.js') }}"></script>
+{% endblock %}
